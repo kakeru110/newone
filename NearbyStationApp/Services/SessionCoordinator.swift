@@ -75,35 +75,32 @@ final class SessionCoordinator: NSObject, ObservableObject {
 
     private func handleLocationUpdate(_ location: CLLocation) async {
         guard isSessionActive else { return }
-        do {
-            let candidates = try await stationFinder.findNearbyStations(around: location)
-            guard let result = stationTracker.evaluate(
-                candidates: candidates,
-                at: location,
-                averageSpeedMps: movementTracker.averageSpeedMetersPerSecond
-            ) else { return }
 
-            let mode: DisplayMode = result.isAtStation
-                ? .arriving
-                : (movementTracker.currentState == .slow ? .slow : .running)
+        let candidates = stationFinder.findNearbyStations(around: location)
+        guard let result = stationTracker.evaluate(
+            candidates: candidates,
+            at: location,
+            averageSpeedMps: movementTracker.averageSpeedMetersPerSecond
+        ) else { return }
 
-            let state = StationActivityAttributes.ContentState(
-                departureStationName: result.departureStationName,
-                nextStationName: result.primary.name,
-                distanceMeters: Int(result.primaryDistance),
-                etaSeconds: result.etaSeconds,
-                isApproaching: result.isApproachingPrimary,
-                isAtStation: result.isAtStation,
-                displayMode: mode,
-                stationRole: nil,
-                signalLost: false,
-                updatedAt: Date()
-            )
+        let mode: DisplayMode = result.isAtStation
+            ? .arriving
+            : (movementTracker.currentState == .slow ? .slow : .running)
 
-            publish(state)
-        } catch {
-            print("駅検索に失敗しました: \(error.localizedDescription)")
-        }
+        let state = StationActivityAttributes.ContentState(
+            departureStationName: result.departureStationName,
+            nextStationName: result.primary.name,
+            distanceMeters: Int(result.primaryDistance),
+            etaSeconds: result.etaSeconds,
+            isApproaching: result.isApproachingPrimary,
+            isAtStation: result.isAtStation,
+            displayMode: mode,
+            stationRole: nil,
+            signalLost: false,
+            updatedAt: Date()
+        )
+
+        publish(state)
     }
 
     private func publish(_ state: StationActivityAttributes.ContentState) {

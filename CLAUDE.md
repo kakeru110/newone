@@ -177,7 +177,7 @@ README.md  ← Xcodeでのターゲット作成手順、App Groups設定、Info.
 
 **実装済み**: 距離増減、ヒステリシス、停車確定、出発駅記憶、ETA概算、3状態管理、
 自動/手動起動、GPS途絶検知(グレーアウトのみ)、Live Activity、Watch同期、
-文字盤コンプリケーション
+文字盤コンプリケーション、駅データのオフライン化(下記参照)
 
 **未実装(このMDの8〜11節を参照して優先度順に実装)**:
 1. 音声アナウンス(イヤホン限定・ダッキング)
@@ -187,7 +187,23 @@ README.md  ← Xcodeでのターゲット作成手順、App Groups設定、Info.
 5. GPS途絶時のデッドレコニング推定表示
 6. バッテリー最適化の詳細チューニング
 
-## 15. 環境上の注意
+## 15. 駅データ(オフライン化済み)
+
+- 当初`StationFinder`はMKLocalSearchで「駅」をオンライン検索していたが、精度・安定性の
+  問題(駅以外の施設がヒットする、地方で駅が見つからない等)があったため、全国約8850駅の
+  座標データ(`NearbyStationApp/Resources/stations.json`)をアプリにバンドルする方式に変更
+- 出典: [ekidata.jp](https://ekidata.jp/) / 公共交通オープンデータ協議会
+  ([piuccio/open-data-jp-railway-stations](https://github.com/piuccio/open-data-jp-railway-stations)
+  経由で整形取得)。商用組み込み可、クレジット表記は任意(利用規約確認済み)
+- `StationDataStore`が起動時にJSONを読み込み、0.05度(約5km四方)グリッドに分割して保持。
+  `StationFinder.findNearbyStations`はネットワーク不要の同期メソッドになった
+  (旧: `async throws`、MKLocalSearch経由)
+- 駅名の表記ゆれ(読み仮名なし等)や、グループ駅(乗換可能な複数路線の駅)の座標は
+  路線ごとの平均値に丸めている点に注意。将来的に路線情報・読み仮名が必要になったら
+  `stations.json`の元データ(`open-data-jp-railway-stations`の`stations.json`)に
+  追加フィールドがあるので再生成すること
+
+## 16. 環境上の注意
 
 開発者(依頼者)はまだMac環境を持っておらず、クラウドMacレンタル(MacinCloud等)を
 検討中。実機はiPhone 17e、Apple Watch Series 6を保有。Windows PCからの開発が前提と

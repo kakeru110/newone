@@ -33,6 +33,17 @@ NearbyStationWatchWidget/    → Watch Widget Extension Target
 Watch側は別モジュールになるため、`NearbyStationWatch/Services/StationActivityAttributes.swift`
 という型定義のみの複製ファイルを用意しています。
 
+### 重要: 駅データリソース
+
+`NearbyStationApp/Resources/stations.json`(全国約8850駅の座標データ)を、
+**NearbyStationAppのTargetのみ**にチェックを入れてBundle Resourcesに含めてください
+(Widget/Watch側は不要。アプリ本体が検索した結果をSharedLocationStore経由で共有する)。
+
+データ出典: [ekidata.jp](https://ekidata.jp/) / 公共交通オープンデータ協議会
+([piuccio/open-data-jp-railway-stations](https://github.com/piuccio/open-data-jp-railway-stations) 経由)。
+ekidata.jpの利用規約上、加工データの商用組み込みは許可されており、クレジット表記は任意
+(表記歓迎とのこと)。
+
 ## 3. App Groups設定
 
 4つのTarget全てで、Signing & Capabilities > + Capability > App Groups を追加し、

@@ -1,0 +1,47 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBF9F3"/>
+      <stop offset="100%" stop-color="#F3EFE4"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E9A97"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD08A" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FFB454" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFB454" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ivory)"/>
+  <rect x="0" y="0" width="1024" height="96" fill="url(#band)"/>
+  <rect x="0" y="928" width="1024" height="96" fill="url(#band)"/>
+  <g fill="#C9C2AF">
+    <path d="M150 512 L200 480 L200 544 Z"/>
+    <path d="M874 512 L824 480 L824 544 Z"/>
+  </g>
+  <g fill="#C9C2AF" opacity="0.55">
+    <path d="M90 512 L130 488 L130 536 Z"/>
+    <path d="M934 512 L894 488 L894 536 Z"/>
+  </g>
+  <path d="
+      M 402 372
+      C 402 300, 466 252, 540 252
+      C 622 252, 686 302, 686 372
+      C 686 428, 652 458, 604 486
+      C 566 508, 546 528, 546 570
+    "
+    fill="none"
+    stroke="#1C2A40"
+    stroke-width="62"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="546" cy="702" r="150" fill="url(#pinGlow)" filter="url(#softBlur)"/>
+  <circle cx="546" cy="702" r="50" fill="#FFB454"/>
+  <circle cx="546" cy="702" r="50" fill="none" stroke="#1C2A40" stroke-width="4" stroke-opacity="0.15"/>
+</svg>

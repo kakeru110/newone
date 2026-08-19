@@ -2,6 +2,7 @@ import ActivityKit
 import WidgetKit
 import SwiftUI
 
+@main
 struct NearbyStationLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: StationActivityAttributes.self) { context in

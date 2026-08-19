@@ -23,6 +23,7 @@ struct StationComplicationProvider: TimelineProvider {
     }
 }
 
+@main
 struct NearbyStationComplication: Widget {
     let kind = "NearbyStationComplication"
 

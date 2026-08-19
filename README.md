@@ -3,7 +3,37 @@
 Mac環境が準備でき次第、このフォルダ構成のままXcodeにファイルを追加してください。
 続きの実装はCLAUDE.mdを読んだClaude Codeに任せられます。
 
-## 1. Xcodeでのターゲット作成
+## 0. XcodeGenで自動セットアップ(推奨)
+
+`project.yml`に4つのTarget・App Groups・Info.plistの設定を定義済みです。手作業で
+「1〜3節」を行う代わりに、以下のコマンドだけで`.xcodeproj`を自動生成できます。
+
+```
+# 初回のみ: XcodeGenをソースからビルド(Homebrewは管理者権限が必要なため、
+# Managed/PAYGプランではSwift Package Manager経由でのビルドを推奨)
+git clone https://github.com/yonaskolb/XcodeGen.git
+cd XcodeGen
+swift build -c release
+cp .build/release/xcodegen ~/xcodegen   # 使いやすい場所にコピー
+
+# リポジトリのルートで実行
+cd ~/newoned
+~/xcodegen generate
+open NearbyStationApp.xcodeproj
+```
+
+生成後に必要な手動作業は以下だけです。
+
+- 各TargetのSigning & Capabilitiesで、Teamを自分のApple Developerアカウントに設定
+- `project.yml`および`SharedLocationStore.appGroupID`(2箇所)の
+  `com.yourname.nearbystation` / `group.com.yourname.nearbystation` を、実際に
+  取得したApp Group IDに置き換えて`xcodegen generate`を再実行
+
+これで2節以降の手動Target作成・ファイルのドラッグ&ドロップ・Capability設定は
+基本的に不要になります。読み替えとして残しておきます(XcodeGenが失敗した場合の
+手動フォールバック用)。
+
+## 1. Xcodeでのターゲット作成(手動で行う場合のフォールバック手順)
 
 1. 新規プロジェクト作成: iOS App, Product Name = `NearbyStationApp`, Interface = SwiftUI
 2. Target追加: File > New > Target > Widget Extension

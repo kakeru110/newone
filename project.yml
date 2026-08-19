@@ -1,0 +1,96 @@
+name: NearbyStationApp
+
+options:
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  createIntermediateGroups: true
+
+settings:
+  SWIFT_VERSION: "5.0"
+
+targets:
+  NearbyStationApp:
+    type: application
+    platform: iOS
+    bundleId: com.yourname.nearbystation
+    sources:
+      - path: NearbyStationApp
+    info:
+      path: NearbyStationApp/Info.plist
+      properties:
+        NSLocationWhenInUseUsageDescription: "現在地から最寄り駅までの距離を表示するために使用します"
+        NSLocationAlwaysAndWhenInUseUsageDescription: "電車に乗ったことを自動検知し、駅情報を自動表示するために使用します"
+        NSSupportsLiveActivities: true
+        UIBackgroundModes:
+          - location
+        UILaunchScreen: {}
+    entitlements:
+      path: NearbyStationApp/NearbyStationApp.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yourname.nearbystation
+    dependencies:
+      - target: NearbyStationWidgetExtension
+        embed: true
+      - target: NearbyStationWatch
+        embed: true
+
+  NearbyStationWidgetExtension:
+    type: app-extension
+    platform: iOS
+    bundleId: com.yourname.nearbystation.widget
+    sources:
+      - path: NearbyStationWidgetExtension
+      - path: NearbyStationApp/Models/StationActivityAttributes.swift
+    info:
+      path: NearbyStationWidgetExtension/Info.plist
+      properties:
+        CFBundleDisplayName: NearbyStationWidgetExtension
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: NearbyStationWidgetExtension/NearbyStationWidgetExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yourname.nearbystation
+
+  NearbyStationWatch:
+    type: application
+    platform: watchOS
+    bundleId: com.yourname.nearbystation.watchapp
+    sources:
+      - path: NearbyStationWatch
+    info:
+      path: NearbyStationWatch/Info.plist
+      properties:
+        UILaunchScreen: {}
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.yourname.nearbystation
+    entitlements:
+      path: NearbyStationWatch/NearbyStationWatch.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yourname.nearbystation
+    dependencies:
+      - target: NearbyStationWatchWidget
+        embed: true
+
+  NearbyStationWatchWidget:
+    type: app-extension
+    platform: watchOS
+    bundleId: com.yourname.nearbystation.watchapp.widget
+    sources:
+      - path: NearbyStationWatchWidget
+      - path: NearbyStationWatch/Services/SharedLocationStore.swift
+      - path: NearbyStationWatch/Services/StationActivityAttributes.swift
+    info:
+      path: NearbyStationWatchWidget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: NearbyStationWatchWidget/NearbyStationWatchWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yourname.nearbystation
